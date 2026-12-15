@@ -1,4 +1,4 @@
-# Smart Digital Clock
+# My Madam Clock
 
 A responsive smart digital clock and elapsed-time counter available as both a browser-based webpage and an ESP8266 TFT display application.
 
