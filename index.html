@@ -43,22 +43,6 @@
             font-size: 20px;
         }
 
-        .fullscreen-btn {
-            border: none;
-            padding: 12px 20px;
-            border-radius: 8px;
-            background: #13b8e8;
-            color: #06101b;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        .fullscreen-btn:hover {
-            background: #65ddff;
-            transform: scale(1.04);
-        }
-
         .clock-card,
         .elapsed-card {
             background: #111c2e;
@@ -132,14 +116,6 @@
             letter-spacing: 1px;
         }
 
-        footer {
-            text-align: center;
-            color: #61718a;
-            font-size: 12px;
-            letter-spacing: 2px;
-            padding: 15px;
-        }
-
         @media (max-width: 600px) {
             body {
                 padding: 12px;
@@ -165,12 +141,6 @@
 
             .elapsed-card h2 {
                 font-size: 22px;
-            }
-
-            .fullscreen-btn {
-                padding: 10px 12px;
-                font-size: 12px;
-                white-space: nowrap;
             }
         }
 
@@ -267,12 +237,6 @@
             letter-spacing: 0;
         }
 
-        footer {
-            flex: 0 0 auto;
-            padding: 2px;
-            font-size: clamp(8px, 0.9vw, 10px);
-        }
-
         @media (max-width: 600px) {
             body {
                 padding: 8px;
@@ -285,11 +249,6 @@
             .topbar h2 {
                 font-size: 12px;
                 letter-spacing: 1px;
-            }
-
-            .fullscreen-btn {
-                padding: 8px 10px;
-                font-size: 10px;
             }
 
             .clock-card,
@@ -329,10 +288,6 @@
                 font-size: 8px;
                 margin-top: 3px;
             }
-
-            footer {
-                letter-spacing: 1px;
-            }
         }
 
         /* Short laptop screens: tighten spacing further. */
@@ -358,12 +313,6 @@
 
 <body>
     <main class="dashboard">
-        <header class="topbar">
-            <h2>SMART DIGITAL CLOCK</h2>
-            <button class="fullscreen-btn" id="fullscreenBtn" type="button">
-                ⛶ Fullscreen
-            </button>
-        </header>
 
         <section class="clock-card">
             <p class="label">CURRENT TIME</p>
@@ -423,8 +372,6 @@
             </div>
         </section>
         </div>
-
-        <footer>SMART DIGITAL CLOCK &amp; ELAPSED TIME SYSTEM</footer>
     </main>
 
     <script>
@@ -545,30 +492,6 @@
             minutesDisplay.textContent = String(minutes).padStart(2, "0");
             secondsDisplay.textContent = String(seconds).padStart(2, "0");
         }
-
-        // =========================================
-        // 4. FULLSCREEN MODE
-        // =========================================
-
-        const fullscreenBtn = document.getElementById("fullscreenBtn");
-
-        fullscreenBtn.addEventListener("click", async () => {
-            try {
-                if (!document.fullscreenElement) {
-                    await document.documentElement.requestFullscreen();
-                } else {
-                    await document.exitFullscreen();
-                }
-            } catch (error) {
-                console.error("Fullscreen error:", error);
-            }
-        });
-
-        document.addEventListener("fullscreenchange", () => {
-            fullscreenBtn.textContent = document.fullscreenElement
-                ? "✕ Exit Fullscreen"
-                : "⛶ Fullscreen";
-        });
 
         // =========================================
         // 5. INITIALIZE AND UPDATE
