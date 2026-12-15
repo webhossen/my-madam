@@ -1,18 +1,12 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#080d18">
-
     <title>Smart Digital Clock</title>
 
     <style>
-
-        /* GLOBAL STYLES */
-
         * {
             margin: 0;
             padding: 0;
@@ -24,11 +18,9 @@
             background: #080d18;
             color: #ffffff;
             font-family: Arial, sans-serif;
-
             display: flex;
             justify-content: center;
             align-items: center;
-
             padding: 20px;
         }
 
@@ -37,12 +29,11 @@
             max-width: 1050px;
         }
 
-        /* HEADER */
-
         .topbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 12px;
             margin-bottom: 25px;
         }
 
@@ -68,8 +59,6 @@
             transform: scale(1.04);
         }
 
-        /* COMMON CARDS */
-
         .clock-card,
         .elapsed-card {
             background: #111c2e;
@@ -88,10 +77,8 @@
             margin-bottom: 20px;
         }
 
-        /* DIGITAL CLOCK */
-
         #clock {
-            font-size: clamp(55px, 12vw, 110px);
+            font-size: clamp(48px, 12vw, 110px);
             font-weight: bold;
             color: #ffffff;
             letter-spacing: 5px;
@@ -109,8 +96,6 @@
             margin-top: 8px;
             font-size: 16px;
         }
-
-        /* ELAPSED TIME COUNTER */
 
         .elapsed-card h2 {
             color: #ffffff;
@@ -147,8 +132,6 @@
             letter-spacing: 1px;
         }
 
-        /* FOOTER */
-
         footer {
             text-align: center;
             color: #61718a;
@@ -157,10 +140,7 @@
             padding: 15px;
         }
 
-        /* RESPONSIVE DESIGN */
-
         @media (max-width: 600px) {
-
             body {
                 padding: 12px;
             }
@@ -190,375 +170,417 @@
             .fullscreen-btn {
                 padding: 10px 12px;
                 font-size: 12px;
+                white-space: nowrap;
+            }
+        }
+
+        /* ONE-SCREEN LAYOUT */
+        html, body {
+            width: 100%;
+            height: 100%;
+        }
+
+        body {
+            min-height: 100svh;
+            overflow: hidden;
+            padding: clamp(8px, 1.5vh, 18px) clamp(10px, 2vw, 24px);
+        }
+
+        .dashboard {
+            width: min(100%, 1250px);
+            max-height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: clamp(8px, 1.3vh, 14px);
+        }
+
+        .topbar {
+            margin-bottom: 0;
+            flex: 0 0 auto;
+        }
+
+        .clock-card,
+        .elapsed-card {
+            margin-bottom: 0;
+            padding: clamp(12px, 2vh, 24px);
+        }
+
+        .clock-card {
+            flex: 0 0 auto;
+        }
+
+        .label {
+            margin-bottom: clamp(7px, 1vh, 12px);
+            font-size: clamp(10px, 1.2vw, 13px);
+        }
+
+        #clock {
+            font-size: clamp(38px, 8.5vw, 88px);
+            line-height: 1.08;
+        }
+
+        #date {
+            font-size: clamp(14px, 2vw, 20px);
+            margin-top: 6px;
+        }
+
+        #day {
+            margin-top: 3px;
+            font-size: clamp(12px, 1.5vw, 15px);
+        }
+
+        .timers-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: clamp(8px, 1.5vw, 16px);
+            min-height: 0;
+        }
+
+        .elapsed-card {
+            min-width: 0;
+        }
+
+        .elapsed-card h2 {
+            font-size: clamp(14px, 2vw, 23px);
+            margin-bottom: clamp(8px, 1.2vh, 14px);
+            overflow-wrap: anywhere;
+        }
+
+        .elapsed-grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: clamp(5px, 0.8vw, 10px);
+        }
+
+        .time-box {
+            min-width: 0;
+            padding: clamp(8px, 1.5vh, 17px) 3px;
+        }
+
+        .time-box strong {
+            font-size: clamp(18px, 3.3vw, 38px);
+        }
+
+        .time-box span {
+            margin-top: 5px;
+            font-size: clamp(8px, 1vw, 11px);
+            letter-spacing: 0;
+        }
+
+        footer {
+            flex: 0 0 auto;
+            padding: 2px;
+            font-size: clamp(8px, 0.9vw, 10px);
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 8px;
+            }
+
+            .dashboard {
+                gap: 8px;
+            }
+
+            .topbar h2 {
+                font-size: 12px;
+                letter-spacing: 1px;
+            }
+
+            .fullscreen-btn {
+                padding: 8px 10px;
+                font-size: 10px;
+            }
+
+            .clock-card,
+            .elapsed-card {
+                padding: 10px 7px;
+                border-radius: 12px;
+            }
+
+            #clock {
+                font-size: clamp(32px, 10vw, 48px);
+                letter-spacing: 0;
+            }
+
+            .timers-grid {
+                gap: 7px;
+            }
+
+            .elapsed-card h2 {
+                font-size: clamp(11px, 3vw, 15px);
+                margin-bottom: 8px;
+            }
+
+            .elapsed-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 5px;
+            }
+
+            .time-box {
+                padding: 7px 2px;
+            }
+
+            .time-box strong {
+                font-size: clamp(17px, 5vw, 24px);
+            }
+
+            .time-box span {
+                font-size: 8px;
+                margin-top: 3px;
+            }
+
+            footer {
+                letter-spacing: 1px;
+            }
+        }
+
+        /* Short laptop screens: tighten spacing further. */
+        @media (max-height: 700px) {
+            .dashboard {
+                gap: 7px;
+            }
+
+            .clock-card,
+            .elapsed-card {
+                padding-top: 9px;
+                padding-bottom: 9px;
+            }
+
+            .time-box {
+                padding-top: 7px;
+                padding-bottom: 7px;
             }
         }
 
     </style>
-
 </head>
 
 <body>
-
     <main class="dashboard">
-
-        <!-- HEADER -->
-
         <header class="topbar">
-
             <h2>SMART DIGITAL CLOCK</h2>
-
-            <button
-                class="fullscreen-btn"
-                id="fullscreenBtn">
-
+            <button class="fullscreen-btn" id="fullscreenBtn" type="button">
                 ⛶ Fullscreen
-
             </button>
-
         </header>
 
-
-        <!-- CURRENT DATE & TIME -->
-
         <section class="clock-card">
-
-            <p class="label">
-                CURRENT TIME
-            </p>
-
-            <div id="clock">
-                12:00:00 AM
-            </div>
-
-            <div id="date">
-                Loading date...
-            </div>
-
-            <div id="day">
-                Loading day...
-            </div>
-
+            <p class="label">CURRENT TIME</p>
+            <div id="clock">12:00:00 AM</div>
+            <div id="date">Loading date...</div>
+            <div id="day">Loading day...</div>
         </section>
 
-
-        <!-- ELAPSED TIME -->
-
+        <div class="timers-grid">
+        <!-- ELAPSED TIMER 1 -->
         <section class="elapsed-card">
-
-            <p class="label">
-                TIME ELAPSED SINCE
-            </p>
-
-            <h2 id="targetName">
-                MY SPECIAL DATE
-            </h2>
+            <p class="label">TIME ELAPSED SINCE</p>
+            <h2 id="targetName1">MY SPECIAL DATE</h2>
 
             <div class="elapsed-grid">
-
                 <div class="time-box">
-                    <strong id="days">00</strong>
+                    <strong id="days1">00</strong>
                     <span>Days</span>
                 </div>
-
                 <div class="time-box">
-                    <strong id="hours">00</strong>
+                    <strong id="hours1">00</strong>
                     <span>Hours</span>
                 </div>
-
                 <div class="time-box">
-                    <strong id="minutes">00</strong>
+                    <strong id="minutes1">00</strong>
                     <span>Minutes</span>
                 </div>
-
                 <div class="time-box">
-                    <strong id="seconds">00</strong>
+                    <strong id="seconds1">00</strong>
                     <span>Seconds</span>
                 </div>
-
             </div>
-
         </section>
 
+        <!-- ELAPSED TIMER 2 -->
+        <section class="elapsed-card">
+            <p class="label">TIME ELAPSED SINCE</p>
+            <h2 id="targetName2">SPECIAL DATE</h2>
 
-        <!-- FOOTER -->
+            <div class="elapsed-grid">
+                <div class="time-box">
+                    <strong id="days2">00</strong>
+                    <span>Days</span>
+                </div>
+                <div class="time-box">
+                    <strong id="hours2">00</strong>
+                    <span>Hours</span>
+                </div>
+                <div class="time-box">
+                    <strong id="minutes2">00</strong>
+                    <span>Minutes</span>
+                </div>
+                <div class="time-box">
+                    <strong id="seconds2">00</strong>
+                    <span>Seconds</span>
+                </div>
+            </div>
+        </section>
+        </div>
 
-        <footer>
-            SMART DIGITAL CLOCK & ELAPSED TIME SYSTEM
-        </footer>
-
+        <footer>SMART DIGITAL CLOCK &amp; ELAPSED TIME SYSTEM</footer>
     </main>
 
-
     <script>
-
         // =========================================
-        // 1. MANUAL DATE CONFIGURATION
-        // =========================================
-
-        // Change these three values.
-
-        const START_DAY = 11;
-        const START_MONTH = 11;
-        const START_YEAR = 2026;
-
-        // Event Name
-
-        const EVENT_NAME = "MY SPECIAL DATE";
-
-
-        // =========================================
-        // 2. AUTOMATIC START DATE
+        // 1. CONFIGURATION
+        // Change the dates and event names here.
+        // Date format: day, month, year
         // =========================================
 
-        const START_DATE = new Date(
-            START_YEAR,
-            START_MONTH - 1,
-            START_DAY,
-            0,
-            0,
-            0
-        );
-
-
-        // Validate Date
-
-        const VALID_DATE =
-            START_DATE.getFullYear() === START_YEAR &&
-            START_DATE.getMonth() === START_MONTH - 1 &&
-            START_DATE.getDate() === START_DAY &&
-            START_MONTH >= 1 &&
-            START_MONTH <= 12 &&
-            START_DAY >= 1 &&
-            START_DAY <= 31;
-
+        const EVENTS = [
+            {
+                day: 11,
+                month: 11,
+                year: 2026,
+                name: "MY SPECIAL DATE",
+                ids: {
+                    name: "targetName1",
+                    days: "days1",
+                    hours: "hours1",
+                    minutes: "minutes1",
+                    seconds: "seconds1"
+                }
+            },
+            {
+                day: 25,
+                month: 11,
+                year: 2026,
+                name: "SPECIAL DATE",
+                ids: {
+                    name: "targetName2",
+                    days: "days2",
+                    hours: "hours2",
+                    minutes: "minutes2",
+                    seconds: "seconds2"
+                }
+            }
+        ];
 
         // =========================================
-        // 3. HTML ELEMENTS
+        // 2. CURRENT CLOCK
         // =========================================
 
         const clock = document.getElementById("clock");
-
         const dateDisplay = document.getElementById("date");
-
         const dayDisplay = document.getElementById("day");
 
-        const daysDisplay = document.getElementById("days");
-
-        const hoursDisplay = document.getElementById("hours");
-
-        const minutesDisplay = document.getElementById("minutes");
-
-        const secondsDisplay = document.getElementById("seconds");
-
-        const targetName = document.getElementById("targetName");
-
-
-        // =========================================
-        // 4. SET EVENT NAME
-        // =========================================
-
-        targetName.textContent = EVENT_NAME;
-
-
-        // =========================================
-        // 5. LIVE DIGITAL CLOCK
-        // =========================================
-
         function updateClock() {
-
             const now = new Date();
 
-            // 12-HOUR FORMAT WITH AM/PM
+            clock.textContent = now.toLocaleTimeString("en-US", {
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+                hour12: true
+            });
 
-            clock.textContent = now.toLocaleTimeString(
-                "en-US",
-                {
-                    hour: "2-digit",
-                    minute: "2-digit",
-                    second: "2-digit",
-                    hour12: true
-                }
-            );
+            dateDisplay.textContent = now.toLocaleDateString("en-GB", {
+                day: "2-digit",
+                month: "long",
+                year: "numeric"
+            });
 
-            // CURRENT DATE
-
-            dateDisplay.textContent = now.toLocaleDateString(
-                "en-GB",
-                {
-                    day: "2-digit",
-                    month: "long",
-                    year: "numeric"
-                }
-            );
-
-            // CURRENT DAY
-
-            dayDisplay.textContent = now.toLocaleDateString(
-                "en-US",
-                {
-                    weekday: "long"
-                }
-            );
-
+            dayDisplay.textContent = now.toLocaleDateString("en-US", {
+                weekday: "long"
+            });
         }
 
-
         // =========================================
-        // 6. CALCULATE ELAPSED TIME
+        // 3. ELAPSED TIME CALCULATOR
+        // Each event has its own independent display.
         // =========================================
 
-        function updateElapsedTime() {
+        function updateElapsedTime(event) {
+            const { day, month, year, name, ids } = event;
 
-            const now = new Date();
+            const eventDate = new Date(year, month - 1, day, 0, 0, 0);
 
-            // INVALID DATE PROTECTION
+            const validDate =
+                eventDate.getFullYear() === year &&
+                eventDate.getMonth() === month - 1 &&
+                eventDate.getDate() === day &&
+                month >= 1 && month <= 12 &&
+                day >= 1 && day <= 31;
 
-            if (!VALID_DATE) {
+            document.getElementById(ids.name).textContent = name;
 
-                daysDisplay.textContent = "00";
-                hoursDisplay.textContent = "00";
-                minutesDisplay.textContent = "00";
-                secondsDisplay.textContent = "00";
+            const daysDisplay = document.getElementById(ids.days);
+            const hoursDisplay = document.getElementById(ids.hours);
+            const minutesDisplay = document.getElementById(ids.minutes);
+            const secondsDisplay = document.getElementById(ids.seconds);
 
+            if (!validDate) {
+                daysDisplay.textContent = "Invalid";
+                hoursDisplay.textContent = "--";
+                minutesDisplay.textContent = "--";
+                secondsDisplay.textContent = "--";
                 return;
             }
 
-
-            // CALCULATE TIME DIFFERENCE
-
-            const difference =
-                now.getTime() - START_DATE.getTime();
-
-
-            // FUTURE DATE PROTECTION
+            const difference = Date.now() - eventDate.getTime();
 
             if (difference < 0) {
-
-                daysDisplay.textContent = "00";
+                daysDisplay.textContent = "0";
                 hoursDisplay.textContent = "00";
                 minutesDisplay.textContent = "00";
                 secondsDisplay.textContent = "00";
-
                 return;
             }
 
-
-            // TOTAL ELAPSED SECONDS
-
-            const totalSeconds = Math.floor(
-                difference / 1000
-            );
-
-
-            // CALCULATE DAYS
-
-            const days = Math.floor(
-                totalSeconds / 86400
-            );
-
-
-            // CALCULATE HOURS
-
-            const hours = Math.floor(
-                (totalSeconds % 86400) / 3600
-            );
-
-
-            // CALCULATE MINUTES
-
-            const minutes = Math.floor(
-                (totalSeconds % 3600) / 60
-            );
-
-
-            // CALCULATE SECONDS
-
+            const totalSeconds = Math.floor(difference / 1000);
+            const days = Math.floor(totalSeconds / 86400);
+            const hours = Math.floor((totalSeconds % 86400) / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
             const seconds = totalSeconds % 60;
 
-
-            // DISPLAY RESULTS
-
             daysDisplay.textContent = days;
-
-            hoursDisplay.textContent =
-                String(hours).padStart(2, "0");
-
-            minutesDisplay.textContent =
-                String(minutes).padStart(2, "0");
-
-            secondsDisplay.textContent =
-                String(seconds).padStart(2, "0");
-
+            hoursDisplay.textContent = String(hours).padStart(2, "0");
+            minutesDisplay.textContent = String(minutes).padStart(2, "0");
+            secondsDisplay.textContent = String(seconds).padStart(2, "0");
         }
 
-
         // =========================================
-        // 7. FULLSCREEN MODE
+        // 4. FULLSCREEN MODE
         // =========================================
 
-        const fullscreenBtn =
-            document.getElementById("fullscreenBtn");
+        const fullscreenBtn = document.getElementById("fullscreenBtn");
 
-        fullscreenBtn.addEventListener("click", async function () {
-
+        fullscreenBtn.addEventListener("click", async () => {
             try {
-
                 if (!document.fullscreenElement) {
-
                     await document.documentElement.requestFullscreen();
-
-                }
-
-                else {
-
+                } else {
                     await document.exitFullscreen();
-
                 }
-
-            }
-
-            catch (error) {
-
+            } catch (error) {
                 console.error("Fullscreen error:", error);
-
             }
-
         });
 
+        document.addEventListener("fullscreenchange", () => {
+            fullscreenBtn.textContent = document.fullscreenElement
+                ? "✕ Exit Fullscreen"
+                : "⛶ Fullscreen";
+        });
 
         // =========================================
-        // 8. INITIALIZE APPLICATION
+        // 5. INITIALIZE AND UPDATE
         // =========================================
 
-        function initializeClock() {
-
+        function initializeApplication() {
             updateClock();
-
-            updateElapsedTime();
-
+            EVENTS.forEach(updateElapsedTime);
         }
 
-
-        // START IMMEDIATELY
-
-        initializeClock();
-
-
-        // =========================================
-        // 9. AUTO UPDATE EVERY SECOND
-        // =========================================
-
-        setInterval(function () {
-
-            updateClock();
-
-            updateElapsedTime();
-
-        }, 1000);
-
-
+        initializeApplication();
+        setInterval(initializeApplication, 1000);
     </script>
-
 </body>
-
 </html>
